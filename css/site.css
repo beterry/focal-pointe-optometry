@@ -1,0 +1,240 @@
+/* Focal Pointe Optometry: page layout.
+   Loads after tokens.css and components.css. Colors, sizes and radii come from tokens. */
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--font-sans);font-size:17px;line-height:28px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+a{color:var(--brand-green)}
+a:focus-visible{outline:3px solid var(--brand-green);outline-offset:2px;border-radius:2px}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;color:var(--brand-green);margin:0;text-wrap:balance}
+p{margin:0}
+main:focus{outline:none}
+
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:16px;top:-100px;z-index:100;padding:var(--space-3) var(--space-4);background:var(--brand-green);color:var(--on-brand);
+  font-weight:700;border-radius:var(--radius-md);text-decoration:none}
+.skip-link:focus{top:12px}
+.skip-link:focus-visible{outline:3px solid var(--mosaic-sun);outline-offset:2px}
+
+.wrap{max-width:var(--content-max);margin-inline:auto;box-sizing:content-box;
+  padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+
+/* ---------- Sections ---------- */
+.band{padding-block:var(--space-24)}
+.band+.band,.hero+.band{border-top:1px solid var(--border)}
+.band.fp-section--tint,.fp-section--tint+.band,.band.fp-section--deep,.fp-section--deep+.band{border-top:0}
+.band--compact{padding-block:var(--space-16)}
+.stack{display:grid;gap:var(--space-12)}
+.stack--tight{gap:var(--space-8)}
+.stack--loose{gap:var(--space-16)}
+.head-c h2{font-size:38px;line-height:44px}
+
+/* ---------- Header ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--card-border)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding-block:var(--space-3)}
+.site-head img{display:block;height:48px;width:auto}
+.site-nav{flex:1;display:flex;justify-content:center}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-6)}
+.site-nav a{display:inline-block;margin:var(--space-2) 0;padding:0 .06em;font:600 15px/20px var(--font-sans);color:var(--ink);text-decoration:none;
+  box-shadow:inset 0 0 0 var(--mosaic-sun);transition:box-shadow .15s}
+.site-nav a:hover,.site-nav a:focus-visible{box-shadow:inset 0 -.38em 0 var(--mosaic-sun)}
+@media (prefers-reduced-motion:reduce){.site-nav a{transition:none}}
+@media (max-width:1100px){.site-nav ul{gap:var(--space-1) var(--space-4)}.site-nav a{font-size:14px}}
+/* Small desktop and tablet: links drop to their own full-width dark green row under the logo */
+@media (min-width:761px) and (max-width:1000px){
+  html{scroll-padding-top:128px}
+  .site-head{border-bottom:0}
+  .site-head .wrap{flex-wrap:wrap;row-gap:var(--space-3);padding-bottom:0}
+  .site-nav{order:3;flex-basis:100%;background:var(--brand-green-deep);box-shadow:0 0 0 100vmax var(--brand-green-deep);clip-path:inset(0 -100vmax)}
+  .site-nav ul{justify-content:center;gap:0 var(--space-8)}
+  .site-nav a{margin:0;padding:var(--space-3) .06em;font-size:15px;color:var(--on-deep);box-shadow:none}
+  .site-nav a:hover,.site-nav a:focus-visible{color:var(--mosaic-sun);box-shadow:inset 0 -3px 0 var(--mosaic-sun)}
+  .site-nav a:focus-visible{outline-color:var(--mosaic-sun)}
+}
+
+/* ---------- Hero ---------- */
+.hero{padding-block:var(--space-12);position:relative;isolation:isolate;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--space-12);align-items:center}
+@media (min-width:1101px){.hero .wrap{grid-template-columns:max-content minmax(0,1fr)}.hero h1{white-space:nowrap}}
+.hero__text{display:grid;gap:var(--space-6);align-content:center;min-width:0}
+/* Phoroptor background: its center sits on the hero's top-left corner, so only the bottom-right quadrant shows */
+.hero__bg{--pw:calc(1.75 * min(100vh - 72px, 840px));position:absolute;z-index:-1;top:0;left:0;width:var(--pw);height:var(--pw);max-width:none;
+  transform:translate(-56%,-56%);opacity:.14;pointer-events:none;user-select:none}
+.hero h1{font-size:clamp(48px,5.2vw,72px);line-height:1.05;letter-spacing:-.02em}
+.hero__sub{font-family:var(--font-display);font-size:26px;line-height:32px;font-weight:500;color:var(--ink)}
+.hero__actions{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.hero__phone{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);text-decoration:none}
+.hero__phone:hover{text-decoration:underline}
+.hero .fp-photo{--bleed:clamp(0px,calc((100vw - 1228px) / 2),180px);
+  width:min(calc(100% + var(--bleed)),calc(100vh - 72px - 2 * var(--space-12)),calc(100svh - 72px - 2 * var(--space-12)));
+  max-width:none;margin-right:calc(-1 * var(--bleed));justify-self:end}
+.hero .fp-photo__stage img{height:58%;object-position:38% 40%}
+
+/* ---------- Our services: photo cards ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6)}
+.svc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius-md);overflow:hidden;color:var(--card-ink)}
+.svc__img{aspect-ratio:3/2;width:100%;height:auto;object-fit:cover;display:block}
+.svc__img--contain{object-fit:contain;background:var(--card);padding:var(--space-4)}
+.svc__body{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-6);flex:1;border-top:4px solid var(--fp-a)}
+.svc h3{font-size:24px;line-height:30px;color:var(--card-heading)}
+.svc p{color:var(--card-ink)}
+.svc .infantsee{height:64px;width:auto;align-self:flex-start;margin-top:var(--space-1)}
+.svc .fp-btn--text{margin-top:auto;align-self:flex-start;color:var(--card-heading)}
+.svc--eyewear{--fp-a:var(--mosaic-coral)}
+.svc--contacts{--fp-a:var(--mosaic-leaf)}
+.svc--pediatric{--fp-a:var(--mosaic-lavender)}
+
+/* ---------- Specialties: icon cards ---------- */
+.fp-service--binocular{--fp-a:var(--mosaic-pink)}
+.fp-service--retinal{--fp-a:var(--mosaic-sky)}
+.fp-service--dry-eye{--fp-a:var(--mosaic-sun)}
+/* Specialty cards are not links: no hover, press or tap feedback */
+.fp-service--tint,.fp-service--tint:hover,.fp-service--tint:active{border-color:transparent;transition:none;-webkit-tap-highlight-color:transparent}
+
+/* ---------- Vision care for athletes ---------- */
+.athletes{overflow:hidden}
+.athletes .wrap{display:grid;gap:var(--space-12)}
+.ath-top{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--space-12);align-items:center}
+.ath-top .fp-photo-block{--c:var(--mosaic-orange)}
+.ath-top .fp-photo-block img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.ath-copy{display:grid;gap:var(--space-4);min-width:0}
+.ath-copy h3{color:var(--brand-green);font-size:32px;line-height:38px}
+.ath-copy p{font-size:19px;line-height:30px;color:var(--ink)}
+.square-list{list-style:none;margin:0;padding:0;display:grid}
+.square-list li{display:flex;align-items:center;gap:var(--space-3);font-family:var(--font-display);font-weight:600;color:var(--brand-green)}
+.square-list li::before{content:"";flex:none;width:14px;height:14px;border-radius:var(--radius-tile);background:var(--c,var(--mosaic-sky))}
+.sports{margin-top:var(--space-2);grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3) var(--space-6)}
+.sports li{font-size:20px;line-height:28px}
+.sports li:nth-child(1){--c:var(--mosaic-sky)}
+.sports li:nth-child(2){--c:var(--mosaic-leaf)}
+.sports li:nth-child(3){--c:var(--mosaic-coral)}
+.sports li:nth-child(4){--c:var(--mosaic-lavender)}
+.sports li:nth-child(5){--c:var(--mosaic-sun)}
+.sports li:nth-child(6){--c:var(--mosaic-orange)}
+.ath-cta{display:grid;justify-items:center;text-align:center;gap:var(--space-6);padding-top:var(--space-8);border-top:1px solid var(--border)}
+.ath-cta p{font-size:19px;line-height:30px;max-width:34em;color:var(--ink)}
+.social{display:flex;gap:var(--space-3);flex-wrap:wrap;justify-content:center;list-style:none;margin:0;padding:0}
+.social a{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-4);border-radius:var(--radius-full);
+  border:1.5px solid var(--brand-green);color:var(--brand-green);text-decoration:none;font:700 14px/20px var(--font-sans)}
+.social a:hover{background:var(--brand-green-tint)}
+.social svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Frame brands + insurance: logo rows ---------- */
+.logos{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-4)}
+.logos--5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.logos--2{grid-template-columns:repeat(2,minmax(0,260px));justify-content:center}
+.logos li{display:flex;align-items:center;justify-content:center;min-height:128px;padding:var(--space-4);background:var(--card);
+  border:1px solid var(--card-border);border-radius:var(--radius-md)}
+.logos--2 li{min-height:112px;border-color:transparent}
+.logos img{display:block;max-width:min(88%,200px);max-height:88px;width:auto;height:auto;object-fit:contain;margin:auto}
+.logos--2 img{max-height:64px}
+@media (min-width:761px){
+  .insurance .stack{display:flex;align-items:center;justify-content:center;gap:var(--space-12)}
+  .insurance .fp-section-head{margin:0;flex:none}
+  .insurance .logos--2{grid-template-columns:repeat(2,240px);flex:none}
+}
+
+/* ---------- Team ---------- */
+.team-top{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--space-12);align-items:center}
+.team-top>img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 35%;border-radius:var(--radius-tile);display:block}
+.team-names{display:grid;gap:var(--space-6);min-width:0}
+.team-names .since{font-size:19px;line-height:30px}
+.roster{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3)}
+.roster li{padding-bottom:var(--space-3);border-bottom:1px solid var(--border);font:600 20px/26px var(--font-display);color:var(--brand-green)}
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-12)}
+.doc{display:grid;grid-template-columns:168px 1fr;gap:var(--space-6);align-items:start}
+.doc img{width:168px;height:168px;object-fit:cover;object-position:50% 18%;display:block}
+.doc__text{display:grid;gap:var(--space-2);min-width:0}
+.doc h3{font-size:24px;line-height:30px}
+.doc p{color:var(--ink)}
+.doc--terry .fp-headshot{--c:var(--mosaic-sky)}
+.doc--tencza .fp-headshot{--c:var(--mosaic-lavender)}
+
+/* ---------- Giving back ---------- */
+.give{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--space-12);align-items:center}
+.quote{position:relative;margin:0;padding:var(--space-12) 0 0 var(--space-12);color:var(--ink)}
+.quote::before{content:"\201C";position:absolute;z-index:0;left:var(--space-4);top:-12px;font:600 220px/1 var(--font-display);
+  color:var(--mosaic-coral);opacity:.22;pointer-events:none}
+.quote blockquote{position:relative;z-index:1;margin:0}
+.quote p{font:italic 500 32px/42px var(--font-display);color:var(--card-heading);text-wrap:pretty}
+.quote figcaption{position:relative;z-index:1;margin-top:var(--space-4);font-size:15px;font-weight:700;color:var(--ink-muted)}
+.give-list{display:grid;gap:var(--space-4);min-width:0}
+.give-list p{font-size:19px;line-height:30px}
+.give-list .square-list{gap:var(--space-3)}
+.give-list li{font-size:22px;line-height:28px}
+.give-list li:nth-child(1){--c:var(--mosaic-sky)}
+.give-list li:nth-child(2){--c:var(--mosaic-leaf)}
+.give-list li:nth-child(3){--c:var(--mosaic-sun)}
+
+/* ---------- Reviews ---------- */
+.review{display:flex;flex-direction:column;gap:var(--space-4);margin:0;padding:var(--space-6);background:var(--card);border:1px solid var(--card-border);
+  border-radius:var(--radius-md);color:var(--card-ink)}
+.review blockquote{margin:0;font-size:17px;line-height:28px;color:var(--card-ink)}
+.review .stars{margin:0;font-size:20px;line-height:20px;letter-spacing:2px;color:var(--mosaic-orange)}
+.review figcaption{margin-top:auto;font-size:15px;font-weight:700;color:var(--card-heading)}
+.review-links{display:flex;flex-wrap:wrap;gap:var(--space-3);justify-content:center}
+
+/* ---------- Footer ---------- */
+.site-foot{padding-block:var(--space-16) var(--space-12)}
+.site-foot .wrap{display:grid;gap:var(--space-12)}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--space-12)}
+.foot-grid h2{font-size:20px;line-height:26px;margin-bottom:var(--space-3)}
+.site-foot address{font-style:normal;display:grid;gap:var(--space-2);justify-items:start}
+.hours-t{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours-t th,.hours-t td{padding:0 0 var(--space-2);line-height:28px;vertical-align:top;text-align:left;font-weight:400}
+.hours-t td{padding-left:var(--space-6)}
+.foot-links{display:grid;gap:var(--space-2);align-content:start;justify-items:start}
+.foot-links h2{margin-bottom:var(--space-1)}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-4);padding-top:var(--space-6);
+  border-top:1px solid rgba(255,255,255,.2);font-size:14px;line-height:22px}
+.foot-base p{margin:0}
+
+/* ---------- Phone: pinned Call Now bar ---------- */
+.callbar{display:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .docs{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  html{scroll-padding-top:72px}
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .band,.athletes{padding-block:var(--space-16)}
+  .hero{padding-block:var(--space-8) var(--space-6)}
+  .hero .wrap,.ath-top,.team-top,.give{grid-template-columns:1fr}
+  /* Phone hero fits between the sticky header (65px) and the pinned Call Now bar (73px):
+     the photo takes whatever height is left, never wider than the column, and never shorter than the 480px minimum */
+  .hero .wrap{grid-template-rows:auto minmax(0,1fr);gap:var(--space-6);
+    height:max(calc(100svh - 138px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--space-8) - var(--space-6)),480px)}
+  .hero .fp-photo{justify-self:center;--bleed:0px;width:auto;height:100%;margin:0}
+  .hero .fp-photo__stage{height:min(100%,calc(100vw - 32px));width:auto;aspect-ratio:1/1}
+  .hero__text{justify-items:center;text-align:center}
+  .hero__actions{justify-content:center}
+  .hero h1{font-size:44px}
+  .hero__bg{--pw:150vw}
+  .site-head .fp-btn,.site-nav{display:none}
+  .site-head img{height:40px}
+  .grid3{grid-template-columns:1fr}
+  .logos--5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logos--5 li:last-child{grid-column:1/-1}
+  .logos--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doc{grid-template-columns:112px 1fr;gap:var(--space-4)}
+  .doc img{width:112px;height:112px}
+  .quote{padding:var(--space-12) 0 0 var(--space-6)}
+  .quote p{font-size:24px;line-height:32px}
+  .foot-grid{grid-template-columns:1fr}
+  .site-foot{padding-bottom:calc(var(--space-12) + 72px + env(safe-area-inset-bottom,0px))}
+  .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;
+    padding:var(--space-3) max(16px,env(safe-area-inset-right,0px)) calc(var(--space-3) + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+    background:var(--card);border-top:1px solid var(--card-border);box-shadow:0 -4px 16px rgba(20,35,30,.08)}
+  .callbar .fp-btn{flex:1}
+}
+
+@media print{
+  .site-head{position:static}
+  .callbar,.hero__bg,.skip-link{display:none}
+}

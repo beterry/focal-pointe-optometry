@@ -1,0 +1,131 @@
+/* Focal Pointe — component styles. Light only. Load after tokens.css. Every color, size and radius comes from a token. */
+
+/* ---------- Mosaic: overlapping translucent squares from the logo ---------- */
+.fp-mosaic{position:relative;display:block;flex:none;isolation:isolate;
+  width:calc(var(--cols,13) * var(--mosaic-unit));height:calc(var(--rows,13) * var(--mosaic-unit));pointer-events:none}
+.fp-mosaic>i{position:absolute;display:block;
+  left:calc(var(--x,0) * var(--mosaic-unit));top:calc(var(--y,0) * var(--mosaic-unit));
+  width:calc(var(--s,3) * var(--mosaic-unit));height:calc(var(--s,3) * var(--mosaic-unit));
+  background:var(--c,var(--mosaic-sky));opacity:var(--mosaic-opacity);mix-blend-mode:multiply;
+  border-radius:var(--radius-tile);transition:transform .4s ease}
+
+/* The cluster: five overlapping squares, the only mosaic arrangement. 7.4 x 7 units.
+   Colors default to the logo's lime, sky, coral, lavender and sun; override with --c1 … --c5. */
+.fp-mosaic--cluster,.fp-mosaic{--cols:7.4;--rows:7}
+.fp-mosaic>i:nth-child(1){--x:2;--y:0;--c:var(--c1,var(--mosaic-lime))}
+.fp-mosaic>i:nth-child(2){--x:4.2;--y:1.4;--c:var(--c2,var(--mosaic-sky))}
+.fp-mosaic>i:nth-child(3){--x:0;--y:2;--c:var(--c3,var(--mosaic-coral))}
+.fp-mosaic>i:nth-child(4){--x:2.2;--y:3;--s:3.4;--c:var(--c4,var(--mosaic-lavender))}
+.fp-mosaic>i:nth-child(5){--x:4.6;--y:4.2;--s:2.8;--c:var(--c5,var(--mosaic-sun))}
+.fp-mosaic>i:nth-child(n+6){display:none}
+
+/* ---------- Typography helpers ---------- */
+.fp-h{font-family:var(--font-display);color:var(--brand-green);margin:0;text-wrap:balance}
+.fp-hl{background:none;color:inherit;padding:0 .06em;
+  box-shadow:inset 0 -.38em 0 var(--mosaic-sun)}
+.fp-footer .fp-hl{box-shadow:none;color:var(--mosaic-sun)}
+
+/* ---------- Button ---------- */
+.fp-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
+  padding:var(--space-3) var(--space-6);min-height:48px;box-sizing:border-box;border-radius:var(--radius-md);border:2px solid transparent;
+  font-family:var(--font-sans);font-size:15px;line-height:20px;font-weight:700;text-decoration:none;cursor:pointer;
+  transition:background-color .15s,border-color .15s,color .15s}
+.fp-btn:focus-visible{outline:3px solid var(--brand-green);outline-offset:2px}
+.fp-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fp-btn--primary{background:var(--brand-green);color:var(--on-brand)}
+.fp-btn--primary:hover{background:var(--brand-green-dark)}
+.fp-btn--secondary{background:transparent;color:var(--brand-green);border-color:var(--brand-green)}
+.fp-btn--secondary:hover{background:var(--brand-green-tint)}
+.fp-btn--sun{background:var(--mosaic-sun);color:var(--on-mosaic)}
+.fp-btn--sun:hover{background:var(--mosaic-peach)}
+.fp-btn--outline-deep{background:transparent;color:var(--on-deep);border-color:var(--on-deep)}
+.fp-btn--outline-deep:hover{background:var(--on-deep);color:var(--brand-green-deep)}
+.fp-footer .fp-btn:focus-visible{outline-color:var(--mosaic-sun)}
+.fp-btn--text{background:none;border:0;padding-left:0;padding-right:0;min-height:0;color:var(--brand-green);
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fp-btn--text:hover{color:var(--brand-green-dark)}
+
+/* ---------- Badge ---------- */
+.fp-badge{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-1) 10px;border-radius:var(--radius-sm);
+  font-family:var(--font-sans);font-size:13px;line-height:18px;font-weight:700;color:var(--on-mosaic);background:var(--mosaic-sun)}
+.fp-badge--sky{background:var(--mosaic-sky)}.fp-badge--leaf{background:var(--mosaic-leaf)}.fp-badge--pink{background:var(--mosaic-pink)}
+.fp-badge--outline{background:transparent;color:var(--brand-green);box-shadow:inset 0 0 0 1.5px var(--brand-green)}
+
+/* ---------- Service card: white, one flat accent square ---------- */
+.fp-service{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-6);box-sizing:border-box;
+  background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius-md);color:var(--card-ink);font-family:var(--font-sans);
+  transition:border-color .2s}
+.fp-service:hover{border-color:var(--card-heading)}
+.fp-service--tint{background:var(--surface-tint);border-color:transparent}
+.fp-service__icon{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin-bottom:var(--space-2);
+  border-radius:var(--radius-tile);background:var(--fp-a,var(--mosaic-sky))}
+.fp-service__icon svg{width:28px;height:28px;color:var(--on-mosaic);stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fp-service__title{font-family:var(--font-display);font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.005em;color:var(--card-heading);margin:0}
+.fp-service__body{font-size:17px;line-height:28px;margin:0;color:var(--card-ink)}
+.fp-service .fp-btn--text{margin-top:auto;align-self:flex-start;color:var(--card-heading)}
+.fp-service .fp-btn--text:focus-visible{outline-color:var(--card-heading)}
+.fp-service--exams{--fp-a:var(--mosaic-sky)}
+.fp-service--contacts{--fp-a:var(--mosaic-leaf)}
+.fp-service--eyewear{--fp-a:var(--mosaic-coral)}
+.fp-service--pediatric{--fp-a:var(--mosaic-sun)}
+.fp-service--sports{--fp-a:var(--mosaic-orange)}
+.fp-service--medical{--fp-a:var(--mosaic-lavender)}
+
+/* ---------- Section heading ---------- */
+.fp-section-head{display:grid;gap:var(--space-3);max-width:var(--prose-max)}
+.fp-section-head--center{margin-inline:auto;text-align:center;justify-items:center}
+.fp-section-head h2{font-family:var(--font-display);font-size:38px;line-height:44px;font-weight:600;letter-spacing:-.015em;color:var(--brand-green);margin:0;text-wrap:balance}
+.fp-section-head p{margin:0;font-family:var(--font-sans);font-size:19px;line-height:30px;color:var(--ink-muted)}
+@media (max-width:720px){.fp-section-head h2{font-size:30px;line-height:36px}}
+
+/* ---------- Section: every page section is white ---------- */
+.fp-section{background:var(--surface);padding-block:var(--space-24)}
+.fp-section+.fp-section{border-top:1px solid var(--border)}
+@media (max-width:720px){.fp-section{padding-block:var(--space-16)}}
+
+.fp-section--tint{background:var(--surface-tint)}
+.fp-section--deep{background:var(--brand-green-deep);color:var(--on-deep)}
+.fp-section--deep h2,.fp-section--deep h3{color:var(--on-deep)}
+.fp-section--deep+.fp-section,.fp-section+.fp-section--deep{border-top:0}
+.fp-section--tint+.fp-section,.fp-section+.fp-section--tint{border-top:0}
+
+/* ---------- Footer: the only brand-green-deep surface ---------- */
+.fp-footer{background:var(--brand-green-deep);color:var(--on-deep);font-family:var(--font-sans);padding-block:var(--space-16) var(--space-12)}
+.fp-footer h2,.fp-footer h3{font-family:var(--font-display);font-weight:600;color:var(--on-deep);margin:0 0 var(--space-3)}
+.fp-footer h2{font-size:30px;line-height:36px}.fp-footer h3{font-size:20px;line-height:26px}
+.fp-footer a{color:var(--on-deep);text-underline-offset:3px}
+.fp-footer a:focus-visible{outline:3px solid var(--mosaic-sun);outline-offset:2px}
+
+/* ---------- Stat ---------- */
+.fp-stat{display:grid;gap:var(--space-1)}
+.fp-stat b{font-family:var(--font-display);font-size:56px;line-height:56px;font-weight:600;letter-spacing:-.02em;color:var(--brand-green)}
+.fp-stat span{font-family:var(--font-sans);font-size:14px;line-height:22px;color:var(--ink-muted)}
+.fp-footer .fp-stat b{color:var(--mosaic-sun)}.fp-footer .fp-stat span{color:var(--on-deep)}
+
+/* ---------- Photo block: one square behind a side photo's corner, poking past the content edge ---------- */
+.fp-photo-block{position:relative;isolation:isolate}
+.fp-photo-block>i{position:absolute;z-index:0;top:calc(-1 * var(--space-12));left:calc(-1 * var(--space-16));width:48%;aspect-ratio:1/1;
+  background:var(--c,var(--mosaic-orange));opacity:var(--mosaic-opacity);border-radius:var(--radius-tile)}
+.fp-photo-block--right>i{left:auto;right:calc(-1 * var(--space-16))}
+.fp-photo-block img{position:relative;z-index:1;display:block;width:100%;border-radius:var(--radius-tile);object-fit:cover;max-width:100%}
+@media (max-width:720px){.fp-photo-block>i{top:calc(-1 * var(--space-6));left:calc(-1 * var(--space-4))}}
+
+/* ---------- Photo frame: photo in front, four squares of different sizes behind its corners ---------- */
+.fp-photo{margin:0}
+.fp-photo__stage{position:relative;aspect-ratio:1/1;max-width:100%;isolation:isolate}
+.fp-photo__stage>i{position:absolute;z-index:0;display:block;aspect-ratio:1/1;border-radius:var(--radius-tile);
+  opacity:var(--mosaic-opacity);mix-blend-mode:multiply}
+.fp-photo__stage>i:nth-of-type(1){left:14%;top:9%;width:24%;background:var(--c1,var(--mosaic-leaf))}
+.fp-photo__stage>i:nth-of-type(2){left:46%;top:1%;width:46%;background:var(--c2,var(--mosaic-sky))}
+.fp-photo__stage>i:nth-of-type(3){left:3%;top:52%;width:32%;background:var(--c3,var(--mosaic-coral))}
+.fp-photo__stage>i:nth-of-type(4){left:68%;top:60%;width:25%;background:var(--c4,var(--mosaic-sun))}
+.fp-photo__stage>i:nth-of-type(n+5){display:none}
+.fp-photo__stage img{position:absolute;z-index:1;left:20%;top:20%;width:62%;height:58%;object-fit:cover;border-radius:var(--radius-tile);display:block}
+.fp-photo figcaption{position:relative;margin-top:calc(var(--space-3) - 14%);padding-left:20%;font-family:var(--font-sans);font-size:14px;line-height:22px;color:var(--ink-muted)}
+
+@media (prefers-reduced-motion:reduce){.fp-mosaic>i,.fp-service,.fp-btn{transition:none}}
+
+/* Headshot: a small mosaic square behind a round profile photo's top-left */
+.fp-headshot{position:relative;isolation:isolate;display:block;width:fit-content}
+.fp-headshot>i{position:absolute;z-index:0;top:-10px;left:-10px;width:64px;height:64px;background:var(--c,var(--mosaic-orange));opacity:var(--mosaic-opacity);border-radius:var(--radius-tile)}
+.fp-headshot img{position:relative;z-index:1;border-radius:var(--radius-full)}
