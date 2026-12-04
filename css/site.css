@@ -82,7 +82,6 @@ main:focus{outline:none}
 .svc h3{font-size:24px;line-height:30px;color:var(--card-heading)}
 .svc p{color:var(--card-ink)}
 .svc .infantsee{height:64px;width:auto;align-self:flex-start;margin-top:var(--space-1)}
-.svc .fp-btn--text{margin-top:auto;align-self:flex-start;color:var(--card-heading)}
 .svc--eyewear{--fp-a:var(--mosaic-coral)}
 .svc--contacts{--fp-a:var(--mosaic-leaf)}
 .svc--pediatric{--fp-a:var(--mosaic-lavender)}
